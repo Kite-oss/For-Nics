@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para kay Nics</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 20px;
+            animation: float 5s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(214, 51, 132, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 340px;
+            padding: 40px;
+            text-align: center;
+            color: #d63384;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 { margin-top: 0; font-size: 1.5rem; }
+        p { font-size: 1.1rem; line-height: 1.6; min-height: 110px; display: flex; align-items: center; justify-content: center; }
+
+        .emoji-main { font-size: 60px; margin-bottom: 15px; display: inline-block; animation: pulse 1.5s infinite; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 10px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #d63384;
+            background: rgba(255, 255, 255, 0.5);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #yes-btn:hover { background: #ff4d6d; color: white; transform: scale(1.1); }
+
+        .hidden { display: none; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="glass-card" id="main-card">
+        <div class="emoji-main" id="emoji-header">❤️</div>
+        <div id="content-area" class="fade-in">
+            <h1 id="title">Hi, Nics :></h1>
+            <p id="message">I just wanted to thank you sa lahat kanina like.</p>
+        </div>
+        
+        <div class="btn-container">
+            <button id="next-btn" onclick="nextMessage()">Next ✨</button>
+            <button id="yes-btn" class="hidden" onclick="celebrate()">Yes! 😊</button>
+            <button id="no-btn" class="hidden" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            { title: "Hi, Nics :> ", text: "I just wanted to thank you po sa lahat kanina like....", emoji: "❤️" },
+            { title: "You're Amazing", text: "Parang gusto kong di na matapos yung araw kanina para lagi kitang kasama.", emoji: "😊" },
+            { title: "Honest Thoughts", text: "Masaya na ako ng lagi kitang kasama and I dont want to waste time, but I dont want to make it fast too.", emoji: "✨" },
+            { title: "One Last Thing...", text: "You're the girl that I want in my Life. Happy Valentine's Day! 🌹", emoji: "🌹" },
+            { title: "Just Asking...", text: "Can we see where this journey takes us? 😊", emoji: "🤞" }
+        ];
+
+        let currentIndex = 0;
+
+        function nextMessage() {
+            currentIndex++;
+            
+            if (currentIndex === messages.length - 1) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('yes-btn').classList.remove('hidden');
+                document.getElementById('no-btn').classList.remove('hidden');
+            }
+
+            const contentArea = document.getElementById('content-area');
+            contentArea.classList.remove('fade-in');
+            void contentArea.offsetWidth; 
+            contentArea.classList.add('fade-in');
+
+            document.getElementById('title').innerText = messages[currentIndex].title;
+            document.getElementById('message').innerText = messages[currentIndex].text;
+            document.getElementById('emoji-header').innerText = messages[currentIndex].emoji;
+        }
+
+        function moveNo() {
+            const noBtn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            const card = document.getElementById('main-card');
+            card.innerHTML = `
+                <div class="fade-in">
+                    <div class="emoji-main">✨</div>
+                    <h1 style="font-size: 2rem;">SURE!</h1>
+                    <p>I'm really glad to hear that, Nics. <br> Looking forward pa po sa mga next adventure natin! 😊🌹</p>
+                </div>
+            `;
+            document.body.style.background = "linear-gradient(135deg, #ff9a9e, #fad0c4)";
+            createMoreHearts();
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function createMoreHearts() {
+            setInterval(createHeart, 50);
+        }
+    </script>
+</body>
+</html>
